@@ -53,7 +53,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(14, 16, 19, 0.88);
+      background: rgba(14, 16, 19, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -104,34 +104,33 @@
       letter-spacing: 0.06em;
     }
 
-    /* Hero Section */
+    /* Hero Section - Split Layout */
     .hero {
       position: relative;
-      min-height: 88vh;
+      min-height: 86vh;
       display: flex;
       align-items: center;
       padding-top: 72px;
-      background-color: #16181c;
-      background-image: linear-gradient(
-          90deg,
-          rgba(14, 16, 19, 0.96) 0%,
-          rgba(14, 16, 19, 0.86) 28%,
-          rgba(14, 16, 19, 0.35) 52%,
-          rgba(14, 16, 19, 0.05) 100%
-        ),
-        url('hero-bike.png');
-      background-size: contain;
-      background-repeat: no-repeat;
-      background-position: right center;
+      background: radial-gradient(circle at 75% 50%, #262930 0%, #121418 65%, #0e1013 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+      padding: 40px 0;
     }
 
     .hero-content {
-      max-width: 460px;
-      padding: 56px 0;
+      position: relative;
+      z-index: 2;
     }
 
     .hero-title {
-      font-size: clamp(2.6rem, 4.5vw, 3.85rem);
+      font-size: clamp(2.6rem, 4.4vw, 3.85rem);
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -0.02em;
@@ -163,16 +162,17 @@
 
     .hero-description {
       margin-top: 12px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: var(--text-secondary);
       line-height: 1.6;
+      max-width: 440px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 26px;
+      margin-top: 28px;
     }
 
     .btn {
@@ -201,21 +201,38 @@
     }
 
     .btn-secondary {
-      background-color: rgba(22, 25, 30, 0.92);
+      background-color: rgba(29, 33, 40, 0.92);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.25);
     }
 
     .btn-secondary:hover {
-      background-color: #242933;
+      background-color: #282d38;
       border-color: #ffffff;
     }
 
     .hero-footnote {
-      margin-top: 18px;
-      font-size: 0.76rem;
+      margin-top: 20px;
+      font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.5;
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .hero-media img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* Value Pillars Strip */
@@ -485,21 +502,7 @@
     }
 
     /* Responsive */
-    @media (max-width: 1024px) {
-      .hero {
-        background-size: cover;
-        background-position: 75% center;
-        background-image: linear-gradient(
-            90deg,
-            rgba(14, 16, 19, 0.94) 0%,
-            rgba(14, 16, 19, 0.78) 45%,
-            rgba(14, 16, 19, 0.35) 100%
-          ),
-          url('hero-bike.png');
-      }
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .container {
         padding: 0 24px;
       }
@@ -508,10 +511,15 @@
         display: none;
       }
 
+      .hero-grid,
       .pillars-grid,
       .split-grid {
         grid-template-columns: 1fr;
         gap: 32px;
+      }
+
+      .hero-media {
+        justify-content: center;
       }
     }
 
@@ -559,24 +567,30 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="hero-content">
-        <h1 class="hero-title">EGO<br>HIGHWAY <span>X2</span></h1>
-        <span class="hero-status">Available Now</span>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">EGO<br>HIGHWAY <span>X2</span></h1>
+          <span class="hero-status">Available Now</span>
 
-        <h2 class="hero-subtitle">NZ Road-Legal Electric Moped</h2>
-        <p class="hero-description">
-          Ride on a standard NZ car licence with no WOF required. 120+ km range, 22L lockable centre storage, and a 7-inch smart touchscreen with dual dash cams.
-        </p>
+          <h2 class="hero-subtitle">NZ Road-Legal Electric Moped</h2>
+          <p class="hero-description">
+            Ride on a standard NZ car licence with no WOF required. 120+ km range, 22L lockable centre storage, and a 7-inch smart touchscreen with dual dash cams.
+          </p>
 
-        <div class="hero-actions">
-          <a href="#reserve" class="btn btn-primary">Order Now — $9,900 NZD</a>
-          <a href="#reserve" class="btn btn-secondary">Book Test Ride</a>
+          <div class="hero-actions">
+            <a href="#reserve" class="btn btn-primary">Order Now — $9,900 NZD</a>
+            <a href="#reserve" class="btn btn-secondary">Book Test Ride</a>
+          </div>
+
+          <p class="hero-footnote">
+            Direct from the NZ manufacturer · Operated by Adamar International Ltd.<br>
+            Nationwide delivery &amp; Auckland test rides.
+          </p>
         </div>
 
-        <p class="hero-footnote">
-          Direct from the NZ manufacturer · Operated by Adamar International Ltd.<br>
-          Nationwide delivery &amp; Auckland test rides.
-        </p>
+        <div class="hero-media">
+          <img src="hero-bike.png" alt="EGO Highway X2 Red Electric Moped" />
+        </div>
       </div>
     </div>
   </section>
@@ -702,15 +716,15 @@
             </tr>
             <tr>
               <th>WOF &amp; Rego</th>
-              <td><strong>No WOF required</strong> · Low-cost moped registration</td>
+              <td><strong>No WOF required</strong> &middot; Low-cost moped registration</td>
             </tr>
             <tr>
               <th>Battery &amp; Range</th>
-              <td><strong>72V 60Ah Lithium Pack</strong> · 120+ km range · Fast-charge capable</td>
+              <td><strong>72V 60Ah Lithium Pack</strong> &middot; 120+ km range &middot; Fast-charge capable</td>
             </tr>
             <tr>
               <th>Drivetrain</th>
-              <td>High-Torque Mid-Drive Motor · Quiet Belt Drive</td>
+              <td>High-Torque Mid-Drive Motor &middot; Quiet Belt Drive</td>
             </tr>
             <tr>
               <th>Storage</th>
