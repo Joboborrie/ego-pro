@@ -41,9 +41,9 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 40px;
     }
 
     /* Navigation */
@@ -107,30 +107,31 @@
     /* Hero Section */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 88vh;
       display: flex;
       align-items: center;
       padding-top: 72px;
+      background-color: #16181c;
       background-image: linear-gradient(
           90deg,
-          rgba(14, 16, 19, 0.94) 0%,
-          rgba(14, 16, 19, 0.76) 38%,
-          rgba(14, 16, 19, 0.25) 68%,
-          rgba(14, 16, 19, 0.12) 100%
+          rgba(14, 16, 19, 0.96) 0%,
+          rgba(14, 16, 19, 0.86) 28%,
+          rgba(14, 16, 19, 0.35) 52%,
+          rgba(14, 16, 19, 0.05) 100%
         ),
         url('hero-bike.png');
-      background-size: cover;
-      background-position: center right;
-      background-color: #23262b;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: right center;
     }
 
     .hero-content {
-      max-width: 520px;
-      padding: 64px 0;
+      max-width: 460px;
+      padding: 56px 0;
     }
 
     .hero-title {
-      font-size: clamp(2.75rem, 5vw, 4rem);
+      font-size: clamp(2.6rem, 4.5vw, 3.85rem);
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -0.02em;
@@ -152,8 +153,8 @@
     }
 
     .hero-subtitle {
-      margin-top: 32px;
-      font-size: 1.35rem;
+      margin-top: 28px;
+      font-size: 1.25rem;
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: 0.02em;
@@ -161,8 +162,8 @@
     }
 
     .hero-description {
-      margin-top: 14px;
-      font-size: 1rem;
+      margin-top: 12px;
+      font-size: 0.96rem;
       color: var(--text-secondary);
       line-height: 1.6;
     }
@@ -170,17 +171,17 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 28px;
+      gap: 12px;
+      margin-top: 26px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 28px;
+      padding: 13px 24px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -200,9 +201,9 @@
     }
 
     .btn-secondary {
-      background-color: rgba(22, 25, 30, 0.9);
+      background-color: rgba(22, 25, 30, 0.92);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .btn-secondary:hover {
@@ -211,8 +212,8 @@
     }
 
     .hero-footnote {
-      margin-top: 20px;
-      font-size: 0.78rem;
+      margin-top: 18px;
+      font-size: 0.76rem;
       color: var(--text-muted);
       line-height: 1.5;
     }
@@ -484,7 +485,25 @@
     }
 
     /* Responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        background-size: cover;
+        background-position: 75% center;
+        background-image: linear-gradient(
+            90deg,
+            rgba(14, 16, 19, 0.94) 0%,
+            rgba(14, 16, 19, 0.78) 45%,
+            rgba(14, 16, 19, 0.35) 100%
+          ),
+          url('hero-bike.png');
+      }
+    }
+
     @media (max-width: 900px) {
+      .container {
+        padding: 0 24px;
+      }
+
       .nav-links {
         display: none;
       }
@@ -493,10 +512,6 @@
       .split-grid {
         grid-template-columns: 1fr;
         gap: 32px;
-      }
-
-      .hero {
-        background-position: 70% center;
       }
     }
 
